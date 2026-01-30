@@ -1,0 +1,357 @@
+.application-details-container {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.application-details-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.application-details-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.application-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.application-details-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.application-details-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.application-details-section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1.5rem 0;
+}
+
+.application-details-section-header .application-details-section-title {
+  margin: 0;
+}
+
+.application-details-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.application-details-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.application-details-info-item strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.application-details-info-item span {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.application-details-status-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-applied {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-viewed {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.status-shortlisted {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-accepted {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-interview {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-offer {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+
+.status-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-declined {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-withdrawn {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.status-default {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.application-details-cover-letter,
+.application-details-resume,
+.application-details-rejection {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.application-details-cover-letter h3,
+.application-details-resume h3,
+.application-details-rejection h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.application-details-cover-letter p,
+.application-details-rejection p {
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.application-details-resume-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #3b82f6;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.application-details-resume-link:hover {
+  background: #2563eb;
+}
+
+.application-details-empty-interviews {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}
+
+.application-details-interviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.application-details-interview-card {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.application-details-interview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.application-details-interview-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.5rem 0;
+}
+
+.application-details-interview-status {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.interview-status-scheduled {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.interview-status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.interview-status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.interview-status-rescheduled {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.interview-status-no-show {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.interview-status-default {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.application-details-interview-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.application-details-interview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.application-details-interview-detail {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.application-details-interview-detail strong {
+  color: #374151;
+  font-weight: 500;
+  min-width: 150px;
+}
+
+.application-details-interview-detail span {
+  color: #6b7280;
+}
+
+.application-details-meeting-link {
+  color: #2563eb;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.application-details-meeting-link:hover {
+  color: #1d4ed8;
+}
+
+.application-details-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.application-details-error {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.application-details-error p {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .application-details-container {
+    padding: 1rem;
+  }
+
+  .application-details-title {
+    font-size: 1.5rem;
+  }
+
+  .application-details-section {
+    padding: 1.5rem;
+  }
+
+  .application-details-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-details-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .application-details-interview-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .application-details-interview-actions {
+    width: 100%;
+  }
+
+  .application-details-interview-actions button {
+    flex: 1;
+  }
+
+  .application-details-actions {
+    flex-direction: column;
+  }
+
+  .application-details-actions button {
+    width: 100%;
+  }
+}
+
+

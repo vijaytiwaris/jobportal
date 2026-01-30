@@ -1,0 +1,63 @@
+// Application routes
+
+export const ROUTES = {
+  HOME: '/',
+  LOGIN: '/login',
+  SEEKER_LOGIN: '/seeker/login',
+  PROVIDER_LOGIN: '/provider/login',
+  ADMIN_LOGIN: '/admin/login',
+  REGISTER: '/register',
+  SEEKER_REGISTER: '/seeker/register',
+  PROVIDER_REGISTER: '/provider/register',
+  VERIFY_EMAIL: '/verify-email',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+  DASHBOARD: '/dashboard',
+  SEEKER_DASHBOARD: '/seeker/dashboard',
+  PROVIDER_DASHBOARD: '/provider/dashboard',
+  ADMIN_DASHBOARD: '/admin/dashboard',
+  ADMIN_JOB_MODERATION: '/admin/jobs',
+  PROFILE: '/profile',
+  SEEKER_PROFILE: '/seeker/profile',
+  PROVIDER_PROFILE: '/provider/profile',
+  COMPANY_PROFILE: '/company/profile',
+  COMPANIES: '/companies',
+  COMPANY_VIEW: '/companies/:slug',
+  JOB_POST: '/provider/jobs/post',
+  JOB_EDIT: '/provider/jobs/edit/:id',
+  JOB_LIST: '/provider/jobs',
+  JOB_APPLICATIONS: '/provider/jobs/:jobId/applications',
+  JOB_SEARCH: '/jobs/search',
+  JOB_DETAILS: '/jobs/:id',
+  MY_APPLICATIONS: '/seeker/applications',
+  APPLICATION_DETAILS: '/applications/:applicationId',
+  SAVED_JOBS: '/seeker/saved-jobs',
+  JOB_ALERTS: '/seeker/alerts',
+  SETTINGS: '/settings',
+  RESOURCES: '/resources',
+  ABOUT_US: '/about-us',
+  CONTACT: '/contact',
+  PRIVACY_POLICY: '/privacy-policy',
+  TERMS_OF_SERVICE: '/terms-of-service',
+  NOT_FOUND: '/404',
+} as const;
+
+export const PROTECTED_ROUTES = [
+  ROUTES.SEEKER_DASHBOARD,
+  ROUTES.PROVIDER_DASHBOARD,
+  ROUTES.PROFILE,
+  ROUTES.SETTINGS,
+] as const;
+
+export const PUBLIC_ROUTES = [
+  ROUTES.HOME,
+  ROUTES.SEEKER_LOGIN,
+  ROUTES.PROVIDER_LOGIN,
+  ROUTES.REGISTER,
+  ROUTES.SEEKER_REGISTER,
+  ROUTES.PROVIDER_REGISTER,
+  ROUTES.VERIFY_EMAIL,
+  ROUTES.FORGOT_PASSWORD,
+  ROUTES.RESET_PASSWORD,
+] as const;
+

@@ -1,0 +1,416 @@
+/* Admin Job Moderation Styles */
+
+.admin-job-moderation-container {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.admin-job-moderation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admin-job-moderation-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.admin-job-moderation-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Filters */
+.admin-job-moderation-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.admin-job-moderation-filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-job-moderation-filter-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.admin-job-moderation-filter-btn.active {
+  background: #7c3aed;
+  color: white;
+  border-color: #7c3aed;
+}
+
+/* Jobs List */
+.admin-job-moderation-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-job-moderation-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.admin-job-moderation-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #7c3aed;
+}
+
+.admin-job-moderation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admin-job-moderation-job-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.admin-job-moderation-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-job-moderation-status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-status-approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.job-status-active {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.job-status-draft {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.job-status-paused {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.job-status-closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-job-moderation-card-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.admin-job-moderation-card-detail {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.admin-job-moderation-card-detail strong {
+  color: #1f2937;
+  margin-right: 0.5rem;
+}
+
+.admin-job-moderation-rejection-reason {
+  grid-column: 1 / -1;
+  padding: 0.75rem;
+  background: #fee2e2;
+  border-radius: 6px;
+  color: #991b1b;
+  border-left: 3px solid #dc2626;
+}
+
+.admin-job-moderation-description {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.admin-job-moderation-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.admin-job-moderation-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.admin-job-moderation-empty h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.admin-job-moderation-empty p {
+  color: #6b7280;
+}
+
+/* Pagination */
+.admin-job-moderation-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.admin-job-moderation-pagination-info {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Modal */
+.admin-job-moderation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.admin-job-moderation-modal {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.admin-job-moderation-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-job-moderation-modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.admin-job-moderation-modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.admin-job-moderation-modal-close:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.admin-job-moderation-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-job-moderation-modal-section {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.admin-job-moderation-modal-section h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+}
+
+.admin-job-moderation-modal-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.admin-job-moderation-modal-details div strong {
+  color: #1f2937;
+  margin-right: 0.5rem;
+}
+
+.admin-job-moderation-modal-description {
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.admin-job-moderation-modal-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-job-moderation-skill-tag {
+  padding: 0.25rem 0.75rem;
+  background: #e0e7ff;
+  color: #4338ca;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.admin-job-moderation-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  justify-content: flex-end;
+}
+
+.admin-job-moderation-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-job-moderation-form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.admin-job-moderation-textarea {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.admin-job-moderation-textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.admin-job-moderation-help-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .admin-job-moderation-container {
+    padding: 1rem;
+  }
+
+  .admin-job-moderation-header {
+    flex-direction: column;
+  }
+
+  .admin-job-moderation-title {
+    font-size: 1.5rem;
+  }
+
+  .admin-job-moderation-card-actions {
+    flex-direction: column;
+  }
+
+  .admin-job-moderation-card-actions button {
+    width: 100%;
+  }
+
+  .admin-job-moderation-modal {
+    padding: 1.5rem;
+  }
+}
+
+

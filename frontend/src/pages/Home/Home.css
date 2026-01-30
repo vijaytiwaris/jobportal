@@ -1,0 +1,617 @@
+/* Home Page Styles */
+
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #eff6ff, #ffffff, #eef2ff);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Elements */
+.home-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-blob {
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  filter: blur(40px);
+  opacity: 0.2;
+  animation: blob 7s infinite;
+}
+
+.home-blob-1 {
+  top: 5rem;
+  left: 2.5rem;
+  background-color: #bfdbfe;
+}
+
+.home-blob-2 {
+  top: 10rem;
+  right: 2.5rem;
+  background-color: #c7d2fe;
+  animation-delay: 2s;
+}
+
+.home-blob-3 {
+  bottom: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #e9d5ff;
+  animation-delay: 4s;
+}
+
+/* Hero Section */
+.home-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.home-hero-content {
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.home-title {
+  font-size: 3.75rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.home-title-gradient {
+  background: linear-gradient(to right, #2563eb, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideUp 0.8s ease-out;
+}
+
+.home-subtitle {
+  margin-top: 1.5rem;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  animation: slideUp 0.8s ease-out;
+  animation-delay: 0.2s;
+  animation-fill-mode: both;
+}
+
+.home-description {
+  margin-top: 1rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.125rem;
+  color: #4b5563;
+  animation: slideUp 0.8s ease-out;
+  animation-delay: 0.4s;
+  animation-fill-mode: both;
+}
+
+/* Role Selection */
+.home-role-section {
+  margin-top: 3rem;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-role-prompt {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.home-role-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+/* Role Cards */
+.home-role-card-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.home-role-card-border {
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(4px);
+}
+
+.home-role-card-border-seeker {
+  background: linear-gradient(to right, #3b82f6, #6366f1, #8b5cf6);
+}
+
+.home-role-card-border-provider {
+  background: linear-gradient(to right, #6366f1, #8b5cf6, #ec4899);
+}
+
+.home-role-card-wrapper:hover .home-role-card-border {
+  opacity: 1;
+}
+
+.home-role-card {
+  position: relative;
+  backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  transform: scale(1);
+  transition: all 0.3s ease-in-out;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.home-role-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.home-role-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-role-icon-container {
+  background: linear-gradient(to bottom right, #dbeafe, #e0e7ff);
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.home-role-card-wrapper:hover .home-role-icon-container {
+  transform: scale(1.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.home-role-icon {
+  width: 2rem;
+  height: 2rem;
+  color: #2563eb;
+  transition: all 0.3s ease;
+}
+
+.home-role-card-wrapper:hover .home-role-icon {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.home-role-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(to right, #2563eb, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-role-title-provider {
+  background: linear-gradient(to right, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-role-description {
+  color: #4b5563;
+  text-align: center;
+  margin-bottom: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.home-role-features {
+  text-align: left;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home-role-feature-item {
+  display: flex;
+  align-items: center;
+}
+
+.home-role-feature-icon {
+  background-color: #d1fae5;
+  border-radius: 50%;
+  padding: 0.375rem;
+  margin-right: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.home-role-feature-item:hover .home-role-feature-icon {
+  background-color: #a7f3d0;
+}
+
+.home-role-feature-icon svg {
+  width: 1rem;
+  height: 1rem;
+  color: #059669;
+}
+
+.home-role-feature-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  transition: color 0.2s ease;
+}
+
+.home-role-feature-item:hover .home-role-feature-text {
+  color: #111827;
+}
+
+/* Button Styles in Role Cards */
+.home-role-button {
+  width: 100% !important;
+  margin-top: 1.5rem !important;
+  padding: 0.875rem 1.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  position: relative !important;
+  z-index: 10 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2) !important;
+}
+
+.home-role-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.home-role-button:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Job Seeker Button */
+.home-role-button-seeker {
+  background: linear-gradient(to right, #2563eb, #6366f1) !important;
+  color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3) !important;
+}
+
+.home-role-button-seeker:hover {
+  background: linear-gradient(to right, #1d4ed8, #4f46e5) !important;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Job Provider Button */
+.home-role-button-provider {
+  background: linear-gradient(to right, #6366f1, #8b5cf6) !important;
+  color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3) !important;
+}
+
+.home-role-button-provider:hover {
+  background: linear-gradient(to right, #4f46e5, #7c3aed) !important;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Features Section */
+.home-features {
+  margin-top: 6rem;
+  animation: fadeIn 0.8s ease-in-out;
+  animation-delay: 0.6s;
+  animation-fill-mode: both;
+}
+
+.home-features-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.home-features-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.home-features-title-gradient {
+  background: linear-gradient(to right, #2563eb, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-features-subtitle {
+  font-size: 1.125rem;
+  color: #4b5563;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.home-features-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.home-feature-card-wrapper {
+  position: relative;
+}
+
+.home-feature-card-border {
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(4px);
+}
+
+.home-feature-card-border-1 {
+  background: linear-gradient(to right, #3b82f6, #6366f1);
+}
+
+.home-feature-card-border-2 {
+  background: linear-gradient(to right, #10b981, #059669);
+}
+
+.home-feature-card-border-3 {
+  background: linear-gradient(to right, #8b5cf6, #ec4899);
+}
+
+.home-feature-card-wrapper:hover .home-feature-card-border {
+  opacity: 1;
+}
+
+.home-feature-card {
+  position: relative;
+  backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.home-feature-card:hover {
+  transform: scale(1.02) translateY(-0.5rem);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border-color: transparent;
+}
+
+.home-feature-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-feature-icon-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.home-feature-icon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  filter: blur(20px);
+}
+
+.home-feature-icon-glow-1 {
+  background: linear-gradient(to right, #60a5fa, #6366f1);
+}
+
+.home-feature-icon-glow-2 {
+  background: linear-gradient(to right, #34d399, #059669);
+}
+
+.home-feature-icon-glow-3 {
+  background: linear-gradient(to right, #a78bfa, #ec4899);
+}
+
+.home-feature-card-wrapper:hover .home-feature-icon-glow {
+  opacity: 0.75;
+}
+
+.home-feature-icon-container {
+  position: relative;
+  background: linear-gradient(to bottom right, #dbeafe, #f0f9ff, #e0e7ff);
+  border-radius: 50%;
+  width: 5rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.home-feature-card-wrapper:hover .home-feature-icon-container {
+  transform: scale(1.1);
+}
+
+.home-feature-icon-container-2 {
+  background: linear-gradient(to bottom right, #d1fae5, #ecfdf5, #ccfbf1);
+}
+
+.home-feature-icon-container-3 {
+  background: linear-gradient(to bottom right, #e9d5ff, #fce7f3, #fce7f3);
+}
+
+.home-feature-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #2563eb;
+  transition: transform 0.3s ease;
+}
+
+.home-feature-icon-2 {
+  color: #059669;
+}
+
+.home-feature-icon-3 {
+  color: #7c3aed;
+}
+
+.home-feature-card-wrapper:hover .home-feature-icon {
+  animation: bounce 1s infinite;
+}
+
+.home-feature-card-wrapper:hover .home-feature-icon-2,
+.home-feature-card-wrapper:hover .home-feature-icon-3 {
+  animation: none;
+  transform: rotate(12deg);
+}
+
+.home-feature-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s ease;
+}
+
+.home-feature-card-wrapper:hover .home-feature-title-1 {
+  color: #2563eb;
+}
+
+.home-feature-card-wrapper:hover .home-feature-title-2 {
+  color: #059669;
+}
+
+.home-feature-card-wrapper:hover .home-feature-title-3 {
+  color: #7c3aed;
+}
+
+.home-feature-description {
+  color: #4b5563;
+  line-height: 1.625;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .home-title {
+    font-size: 4.5rem;
+  }
+
+  .home-subtitle {
+    font-size: 1.875rem;
+  }
+
+  .home-description {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-title {
+    font-size: 5rem;
+  }
+
+  .home-role-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-role-card {
+    padding: 2.5rem;
+  }
+
+  .home-features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .home-feature-card {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-title {
+    font-size: 6rem;
+  }
+}
+
+/* Animations */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+

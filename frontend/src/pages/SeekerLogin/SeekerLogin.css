@@ -1,0 +1,302 @@
+/* Seeker Login Page Styles */
+
+.seeker-login-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #eff6ff, #eef2ff, #f0f9ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background */
+.seeker-login-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seeker-login-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.15;
+  animation: blob 8s infinite;
+}
+
+.seeker-login-blob-1 {
+  width: 20rem;
+  height: 20rem;
+  background: linear-gradient(to right, #3b82f6, #2563eb);
+  top: -5rem;
+  left: -5rem;
+}
+
+.seeker-login-blob-2 {
+  width: 25rem;
+  height: 25rem;
+  background: linear-gradient(to right, #6366f1, #4f46e5);
+  bottom: -8rem;
+  right: -8rem;
+  animation-delay: 2s;
+}
+
+/* Login Card */
+.seeker-login-card {
+  position: relative;
+  z-index: 10;
+  max-width: 28rem;
+  width: 100%;
+}
+
+.seeker-login-form-wrapper {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.seeker-login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.seeker-login-icon-wrapper {
+  background: linear-gradient(to bottom right, #dbeafe, #e0e7ff);
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+}
+
+.seeker-login-icon {
+  width: 2rem;
+  height: 2rem;
+  color: #2563eb;
+}
+
+.seeker-login-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.seeker-login-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Form Styles */
+.seeker-login-form {
+  margin-top: 1.5rem;
+}
+
+.seeker-login-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.seeker-login-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.seeker-login-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: #111827;
+  transition: all 0.2s ease;
+}
+
+.seeker-login-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.seeker-login-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Remember Me & Forgot Password */
+.seeker-login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.seeker-login-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seeker-login-checkbox {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+.seeker-login-checkbox-label {
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.seeker-login-forgot {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.seeker-login-forgot:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.seeker-login-submit {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(to right, #2563eb, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+.seeker-login-submit:hover {
+  background: linear-gradient(to right, #1d4ed8, #4f46e5);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+
+.seeker-login-submit:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.seeker-login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.seeker-login-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.seeker-login-divider::before,
+.seeker-login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.seeker-login-divider span {
+  padding: 0 1rem;
+}
+
+/* Sign Up Link */
+.seeker-login-signup {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.seeker-login-signup-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.seeker-login-signup-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Error Message */
+.seeker-login-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .seeker-login-form-wrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .seeker-login-title {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+
+
+
+

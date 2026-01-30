@@ -1,0 +1,49 @@
+{
+  "short_name": "Naukari",
+  "name": "Naukari - Find Your Dream Job or Hire Top Talent",
+  "description": "India's most trusted job portal connecting job seekers with employers",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "scope": "/",
+  "categories": ["business", "productivity", "employment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Job Seeker Login",
+      "short_name": "Seeker",
+      "description": "Login as job seeker",
+      "url": "/seeker/login",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Provider Login",
+      "short_name": "Provider",
+      "description": "Login as job provider",
+      "url": "/provider/login",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+
