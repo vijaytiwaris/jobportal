@@ -122,6 +122,7 @@ app.use('/api/jobs', jobsRoutes); // Job routes (protected)
 app.use('/api/applications', applicationsRoutes); // Application routes (protected)
 app.use('/api/interviews', interviewsRoutes); // Interview routes (protected)
 app.use('/health', healthRoutes);
+app.use('/api/health', healthRoutes);
 
 // API documentation
 if (appConfig.features.swagger) {

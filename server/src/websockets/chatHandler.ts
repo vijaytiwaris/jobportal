@@ -2,7 +2,7 @@
 
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { verifyToken } from '@/utils/encryption';
-import { User } from '@/models';
+import { userRepository } from '@/repositories/userRepository';
 import logger from '@/utils/logger';
 
 interface AuthenticatedSocket extends Socket {
@@ -33,14 +33,19 @@ class ChatHandler {
         }
 
         const decoded = verifyToken(token);
-        const user = await User.findById(decoded.userId).select('-password');
+        let user;
+        try {
+          user = await userRepository.findById(decoded.userId);
+        } catch {
+          return next(new Error('Invalid user'));
+        }
         
         if (!user || !user.isActive) {
           return next(new Error('Invalid or inactive user'));
         }
 
-        socket.userId = user._id.toString();
-        socket.user = user.toJSON();
+        socket.userId = user.id;
+        socket.user = user;
         next();
       } catch (error) {
         logger.error('Socket authentication error:', error);
@@ -77,7 +82,7 @@ class ChatHandler {
     socket.broadcast.emit('user:online', {
       userId,
       user: {
-        id: user._id,
+        id: user.id,
         firstName: user.firstName,
         lastName: user.lastName,
         avatar: user.avatar,
@@ -90,7 +95,7 @@ class ChatHandler {
       socket.to(`room:${roomId}`).emit('user:joined', {
         userId,
         user: {
-          id: user._id,
+          id: user.id,
           firstName: user.firstName,
           lastName: user.lastName,
           avatar: user.avatar,
@@ -104,7 +109,7 @@ class ChatHandler {
       socket.to(`room:${roomId}`).emit('user:left', {
         userId,
         user: {
-          id: user._id,
+          id: user.id,
           firstName: user.firstName,
           lastName: user.lastName,
         },
@@ -143,7 +148,7 @@ class ChatHandler {
       id: Date.now().toString(),
       userId,
       user: {
-        id: user._id,
+        id: user.id,
         firstName: user.firstName,
         lastName: user.lastName,
         avatar: user.avatar,
@@ -170,7 +175,7 @@ class ChatHandler {
     socket.to(`room:${roomId}`).emit('typing:started', {
       userId,
       user: {
-        id: user._id,
+        id: user.id,
         firstName: user.firstName,
         lastName: user.lastName,
       },
@@ -203,7 +208,7 @@ class ChatHandler {
     socket.broadcast.emit('user:offline', {
       userId,
       user: {
-        id: user._id,
+        id: user.id,
         firstName: user.firstName,
         lastName: user.lastName,
       },

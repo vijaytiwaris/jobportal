@@ -8,7 +8,11 @@ const getApiBaseUrl = (): string => {
     // Remove trailing /api if present (we add it in endpoints)
     return apiUrl.replace(/\/api\/?$/, '');
   }
-  // Default to localhost:3000 (backend server port)
+  // In production behind Nginx reverse proxy, use same-origin relative URLs
+  if (process.env.NODE_ENV === 'production') {
+    return '';
+  }
+  // Default to localhost:3000 (backend server port) for local development
   return 'http://localhost:3000';
 };
 

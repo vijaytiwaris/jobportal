@@ -1,0 +1,95 @@
+services:
+  # Primary Web Gateway - Frontend must always be declared FIRST in Coolify
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-4018}:80"
+    environment:
+      - BACKEND_URL=http://backend:4019
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "${PORT:-4019}:4019"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=4019
+      - HOST=0.0.0.0
+      - DB_HOST=${DB_HOST:-host.docker.internal}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME
+      - DB_USER
+      - DB_PASSWORD
+      - DB_MAX_CONNECTIONS
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD
+      - JWT_SECRET
+      - JWT_EXPIRES_IN
+      - JWT_REFRESH_EXPIRES_IN
+      - SMTP_HOST
+      - SMTP_PORT
+      - SMTP_USER
+      - SMTP_PASS
+      - FROM_EMAIL
+      - FROM_NAME
+      - MAX_FILE_SIZE
+      - UPLOAD_PATH
+      - RATE_LIMIT_WINDOW_MS
+      - RATE_LIMIT_MAX_REQUESTS
+      - CORS_ORIGIN
+      - CORS_CREDENTIALS
+      - LOG_LEVEL
+      - LOG_FILE
+      - STRIPE_SECRET_KEY
+      - STRIPE_WEBHOOK_SECRET
+      - PAYPAL_CLIENT_ID
+      - PAYPAL_CLIENT_SECRET
+      - SENTRY_DSN
+      - NEW_RELIC_LICENSE_KEY
+      - ENABLE_SWAGGER
+      - ENABLE_RATE_LIMITING
+      - ENABLE_CORS
+      - ENABLE_COMPRESSION
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://127.0.0.1:4019/api/health || node -e \"require('http').get('http://127.0.0.1:4019/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # Redis Cache & Queue
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "${REDIS_PORT:-6389}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  redis_data:

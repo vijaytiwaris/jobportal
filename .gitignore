@@ -1,0 +1,28 @@
+# Environment & Secrets (NEVER commit to git)
+.env
+.env.*
+!.env.example
+*.env
+
+# Dependencies
+node_modules/
+vendor/
+__pycache__/
+venv/
+.venv/
+
+# Build outputs & Logs
+dist/
+build/
+logs/
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/

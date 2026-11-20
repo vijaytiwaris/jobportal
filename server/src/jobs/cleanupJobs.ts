@@ -2,7 +2,7 @@
 
 import Queue from 'bull';
 import { Job } from 'bull';
-import { User } from '@/models';
+import { query } from '@/config/database';
 import logger from '@/utils/logger';
 
 // Create cleanup queue
@@ -53,12 +53,16 @@ const cleanupInactiveUsers = async (data: any) => {
   const cutoffDate = new Date();
   cutoffDate.setFullYear(cutoffDate.getFullYear() - 1);
 
-  const result = await User.deleteMany({
-    lastLoginAt: { $lt: cutoffDate },
-    isActive: false,
-  });
+  try {
+    const result = await query(
+      'DELETE FROM users WHERE (last_login_at < $1 OR last_login_at IS NULL) AND is_active = false',
+      [cutoffDate]
+    );
 
-  logger.info(`Cleaned up ${result.deletedCount} inactive users`);
+    logger.info(`Cleaned up ${result.rowCount || 0} inactive users`);
+  } catch (error) {
+    logger.error('Failed to cleanup inactive users:', error);
+  }
 };
 
 // Cleanup old sessions (placeholder)

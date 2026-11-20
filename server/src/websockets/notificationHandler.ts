@@ -2,7 +2,7 @@
 
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { verifyToken } from '@/utils/encryption';
-import { User } from '@/models';
+import { userRepository } from '@/repositories/userRepository';
 import logger from '@/utils/logger';
 
 interface AuthenticatedSocket extends Socket {
@@ -33,14 +33,19 @@ class NotificationHandler {
         }
 
         const decoded = verifyToken(token);
-        const user = await User.findById(decoded.userId).select('-password');
+        let user;
+        try {
+          user = await userRepository.findById(decoded.userId);
+        } catch {
+          return next(new Error('Invalid user'));
+        }
         
         if (!user || !user.isActive) {
           return next(new Error('Invalid or inactive user'));
         }
 
-        socket.userId = user._id.toString();
-        socket.user = user.toJSON();
+        socket.userId = user.id;
+        socket.user = user;
         next();
       } catch (error) {
         logger.error('Socket authentication error:', error);
