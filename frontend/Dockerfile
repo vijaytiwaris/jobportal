@@ -1,8 +1,9 @@
 # Standard Frontend Multi-Stage Template (React / Craco / Nginx)
 FROM node:22-alpine AS build
 WORKDIR /app
+RUN apk add --no-cache libc6-compat
 COPY package*.json ./
-RUN npm ci --include=dev --ignore-scripts
+RUN npm ci --include=dev --ignore-scripts --legacy-peer-deps || npm install --include=dev --ignore-scripts --legacy-peer-deps
 COPY . .
 RUN npm run build
 

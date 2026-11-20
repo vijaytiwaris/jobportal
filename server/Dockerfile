@@ -1,8 +1,9 @@
 # Standard Backend Multi-Stage Template (Node.js / Express / TypeScript)
 FROM node:22-alpine AS builder
 WORKDIR /app
+RUN apk add --no-cache libc6-compat
 COPY package*.json tsconfig.json ./
-RUN npm ci --include=dev --ignore-scripts
+RUN npm ci --include=dev --ignore-scripts --legacy-peer-deps || npm install --include=dev --ignore-scripts --legacy-peer-deps
 COPY src/ ./src/
 COPY scripts/ ./scripts/
 RUN npm run build
