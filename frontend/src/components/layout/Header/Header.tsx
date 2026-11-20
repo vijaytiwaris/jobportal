@@ -40,39 +40,56 @@ const Header: React.FC = () => {
       <div className="header-container">
         <div className="header-content">
           <Link to={ROUTES.HOME} className="header-logo">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="30" height="30" rx="8" fill="url(#logoGrad)"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#4F46E5"/>
+                  <stop offset="1" stopColor="#7C3AED"/>
+                </linearGradient>
+              </defs>
+              <path d="M9 22V11l6-4 6 4v11" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M12 22v-7h6v7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
             <span className="header-logo-text">Naukari</span>
           </Link>
           
-                 <nav className="header-nav">
-                   {isAuthenticated ? (
-                     <>
-                       <span 
-                         className="header-welcome header-welcome-clickable"
-                         onClick={handleWelcomeClick}
-                         title="Go to Dashboard"
-                       >
-                         Welcome, {user?.firstName}!
-                       </span>
-                       <Link 
-                         to={
-                           (user?.accountType || (user as any)?.accountInfo?.accountType) === 'provider' 
-                             ? ROUTES.PROVIDER_PROFILE 
-                             : ROUTES.SEEKER_PROFILE
-                         } 
-                         className="header-link"
-                       >
-                         Profile
-                       </Link>
-                       <Button
-                         variant="outline"
-                         size="sm"
-                         onClick={handleLogout}
-                       >
-                         Logout
-                       </Button>
-                     </>
-                   ) : (
+          <nav className="header-nav">
+            {isAuthenticated ? (
               <>
+                <span 
+                  className="header-welcome header-welcome-clickable"
+                  onClick={handleWelcomeClick}
+                  title="Go to Dashboard"
+                >
+                  Welcome, {user?.firstName}!
+                </span>
+                <Link 
+                  to={
+                    (user?.accountType || (user as any)?.accountInfo?.accountType) === 'provider' 
+                      ? ROUTES.PROVIDER_PROFILE 
+                      : ROUTES.SEEKER_PROFILE
+                  } 
+                  className="header-link"
+                >
+                  Profile
+                </Link>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to={ROUTES.JOB_SEARCH} className="header-link">
+                  Browse Jobs
+                </Link>
+                <Link to={ROUTES.COMPANIES} className="header-link">
+                  Companies
+                </Link>
                 <Link to={ROUTES.SEEKER_LOGIN} className="header-link">
                   For Job Seekers
                 </Link>
@@ -94,4 +111,3 @@ const Header: React.FC = () => {
 };
 
 export default Header;
-

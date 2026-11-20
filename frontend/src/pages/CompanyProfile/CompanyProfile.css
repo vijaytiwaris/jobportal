@@ -1,9 +1,9 @@
-/* Company Profile Page Styles */
+/* Modern Company Profile Page Styles - Naukari 2026 */
 
 .company-profile-container {
   min-height: calc(100vh - 200px);
-  background: #f9fafb;
-  padding: 2rem 1rem;
+  background-color: var(--bg-main, #f8faff);
+  padding: 2.5rem 1.5rem 5rem;
 }
 
 .company-profile-content {
@@ -15,43 +15,46 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .company-profile-header h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #111827;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  letter-spacing: -0.025em;
 }
 
 /* Error State */
 .company-profile-error {
   text-align: center;
-  padding: 3rem 2rem;
-  background: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 4rem 2rem;
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .company-profile-error h2 {
   font-size: 1.5rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 1rem;
 }
 
 .company-profile-error p {
-  color: #6b7280;
+  color: var(--text-secondary, #475569);
   margin-bottom: 2rem;
 }
 
 /* Profile Strength Card */
 .profile-strength-card {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.75rem;
   margin-bottom: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .profile-strength-header {
@@ -62,48 +65,51 @@
 }
 
 .profile-strength-header h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #111827;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
 }
 
 .profile-strength-percentage {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #2563eb;
+  font-weight: 800;
+  color: var(--color-primary, #4f46e5);
 }
 
 .profile-strength-bar {
   width: 100%;
   height: 8px;
-  background: #e5e7eb;
-  border-radius: 4px;
+  background: #e2e8f0;
+  border-radius: 9999px;
   overflow: hidden;
   margin-bottom: 0.5rem;
 }
 
 .profile-strength-fill {
   height: 100%;
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
 }
 
 .profile-strength-text {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--text-secondary, #475569);
   margin: 0;
+  font-weight: 500;
 }
 
 /* Form Styles */
 .company-profile-form {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-xl, 20px);
+  padding: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .form-section {
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
 }
 
 .form-section:last-of-type {
@@ -111,12 +117,13 @@
 }
 
 .form-section h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #111827;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  letter-spacing: -0.015em;
 }
 
 .form-group {
@@ -126,14 +133,14 @@
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .form-group label {
   display: block;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: #374151;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 0.5rem;
 }
 
@@ -145,19 +152,22 @@
 .form-group textarea,
 .form-group select {
   width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.375rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-sm, 8px);
+  transition: all 0.2s;
+  color: var(--text-primary, #0f172a);
+  background: white;
+  font-family: inherit;
 }
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: var(--color-primary, #4f46e5);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 .form-group input.error,
@@ -167,16 +177,17 @@
 
 .form-group small {
   display: block;
-  font-size: 0.75rem;
-  color: #6b7280;
-  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #475569);
+  margin-top: 0.35rem;
 }
 
 .error-message {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: #dc2626;
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
+  font-weight: 500;
 }
 
 .form-actions {
@@ -184,28 +195,30 @@
   justify-content: flex-end;
   gap: 1rem;
   margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e5e7eb;
+  padding-top: 1.75rem;
+  border-top: 1px solid #f1f5f9;
 }
 
 /* View Styles */
 .company-profile-view {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-xl, 20px);
+  padding: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .company-info-card h2 {
   font-size: 2rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
 }
 
 .company-short-description {
   font-size: 1.125rem;
-  color: #6b7280;
+  color: var(--text-secondary, #475569);
   margin-bottom: 2rem;
 }
 
@@ -215,37 +228,44 @@
 
 .company-description h3 {
   font-size: 1.25rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 0.75rem;
 }
 
 .company-description p {
-  color: #374151;
-  line-height: 1.6;
+  color: var(--text-secondary, #475569);
+  line-height: 1.7;
 }
 
 .company-details-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .detail-item {
-  padding: 0.75rem;
-  background: #f9fafb;
-  border-radius: 0.375rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid #f1f5f9;
 }
 
 .detail-item strong {
-  color: #374151;
-  margin-right: 0.5rem;
+  color: var(--text-secondary, #475569);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  display: block;
+  margin-bottom: 0.25rem;
 }
 
 .detail-item a {
-  color: #2563eb;
+  color: var(--color-primary, #4f46e5);
   text-decoration: none;
+  font-weight: 600;
 }
 
 .detail-item a:hover {
@@ -253,20 +273,21 @@
 }
 
 .company-slug {
-  padding: 1rem;
-  background: #eff6ff;
-  border-radius: 0.375rem;
-  border-left: 4px solid #2563eb;
+  padding: 1rem 1.25rem;
+  background: #eef2ff;
+  border-radius: var(--radius-sm, 8px);
+  border-left: 4px solid var(--color-primary, #4f46e5);
 }
 
 .company-slug strong {
-  color: #374151;
+  color: var(--text-primary, #0f172a);
   margin-right: 0.5rem;
 }
 
 .company-slug a {
-  color: #2563eb;
+  color: var(--color-primary, #4f46e5);
   text-decoration: none;
+  font-weight: 600;
   word-break: break-all;
 }
 
@@ -298,4 +319,3 @@
     width: 100%;
   }
 }
-

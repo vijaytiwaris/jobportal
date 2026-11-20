@@ -1,37 +1,57 @@
-/* Resources Page Styles */
+/* Modern Resources Page Styles - Naukari 2026 */
 
 .resources-container {
   min-height: 100vh;
-  background: linear-gradient(to bottom, #f0f9ff, #ffffff);
+  background-color: var(--bg-main, #f8faff);
 }
 
 .resources-hero {
-  background: linear-gradient(to right, #2563eb, #6366f1);
-  padding: 4rem 1rem;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4338ca 100%);
+  padding: 5rem 1.5rem 6rem;
   color: white;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.resources-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.15), transparent 60%);
+  pointer-events: none;
 }
 
 .resources-hero-content {
   max-width: 800px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .resources-title {
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 1rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #ffffff 60%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .resources-subtitle {
-  font-size: 1.25rem;
-  opacity: 0.9;
+  font-size: 1.15rem;
+  color: #c7d2fe;
+  line-height: 1.6;
 }
 
 .resources-content {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: 4rem 1.5rem 6rem;
 }
 
 .resources-category {
@@ -41,20 +61,21 @@
 .resources-category-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .resources-category-icon {
-  width: 3rem;
-  height: 3rem;
-  background: linear-gradient(to bottom right, #dbeafe, #bfdbfe);
-  color: #2563eb;
-  border-radius: 0.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  background: #eef2ff;
+  color: var(--color-primary, #4f46e5);
+  border-radius: var(--radius-md, 12px);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border: 1px solid #e0e7ff;
 }
 
 .resources-category-icon svg {
@@ -63,73 +84,75 @@
 }
 
 .resources-category-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #111827;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  letter-spacing: -0.02em;
 }
 
 .resources-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .resources-card {
-  background: white;
-  border-radius: 1rem;
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-lg, 16px);
   padding: 2rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border, #e2e8f0);
+  display: flex;
+  flex-direction: column;
 }
 
 .resources-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 16px 30px -5px rgba(79, 70, 229, 0.12);
+  border-color: #c7d2fe;
 }
 
 .resources-card-title {
   font-size: 1.25rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
 }
 
 .resources-card-description {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: 0.925rem;
+  color: var(--text-secondary, #475569);
   line-height: 1.6;
   margin-bottom: 1.5rem;
+  flex-grow: 1;
 }
 
 .resources-card-button {
-  padding: 0.5rem 1.5rem;
-  background: linear-gradient(to right, #2563eb, #6366f1);
+  padding: 0.65rem 1.5rem;
+  background: var(--color-primary, #4f46e5);
   color: white;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm, 8px);
   font-weight: 600;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s ease;
+  align-self: flex-start;
 }
 
 .resources-card-button:hover {
-  background: linear-gradient(to right, #1d4ed8, #4f46e5);
+  background: var(--color-primary-hover, #4338ca);
   transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
   .resources-title {
-    font-size: 2rem;
+    font-size: 2.25rem;
   }
 
   .resources-grid {
     grid-template-columns: 1fr;
   }
 }
-
-
-
-
-
-
-

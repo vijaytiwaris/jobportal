@@ -1,6 +1,8 @@
+/* Modern Application Details Styles - Naukari 2026 */
+
 .application-details-container {
   min-height: calc(100vh - 200px);
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.5rem 5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -14,9 +16,10 @@
 
 .application-details-title {
   font-size: 2rem;
-  font-weight: 700;
-  color: #1f2937;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
   margin: 0;
+  letter-spacing: -0.02em;
 }
 
 .application-details-content {
@@ -26,11 +29,11 @@
 }
 
 .application-details-section {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+  background: var(--surface, #ffffff);
+  border-radius: var(--radius-xl, 20px);
+  padding: 2.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .application-details-section-header {
@@ -41,10 +44,11 @@
 }
 
 .application-details-section-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #1f2937;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin: 0 0 1.5rem 0;
+  letter-spacing: -0.015em;
 }
 
 .application-details-section-header .application-details-section-title {
@@ -53,8 +57,8 @@
 
 .application-details-info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
@@ -65,78 +69,92 @@
 }
 
 .application-details-info-item strong {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-secondary, #475569);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 
 .application-details-info-item span {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: 0.95rem;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
 }
 
 .application-details-status-badge {
   display: inline-block;
-  padding: 0.375rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: capitalize;
 }
 
 .status-applied {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
 }
 
 .status-viewed {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
 }
 
 .status-shortlisted {
-  background: #d1fae5;
-  color: #065f46;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .status-rejected {
-  background: #fee2e2;
-  color: #991b1b;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
 }
 
 .status-accepted {
-  background: #d1fae5;
-  color: #065f46;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .status-interview {
-  background: #fef3c7;
-  color: #92400e;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
 }
 
 .status-offer {
-  background: #ddd6fe;
-  color: #5b21b6;
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
 }
 
 .status-success {
-  background: #d1fae5;
-  color: #065f46;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .status-declined {
-  background: #fee2e2;
-  color: #991b1b;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
 }
 
 .status-withdrawn {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
 }
 
 .status-default {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
 }
 
 .application-details-cover-letter,
@@ -144,46 +162,48 @@
 .application-details-rejection {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #f1f5f9;
 }
 
-.application-details-cover-letter h3,
 .application-details-resume h3,
 .application-details-rejection h3 {
   font-size: 1rem;
-  font-weight: 600;
-  color: #374151;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin-bottom: 0.75rem;
 }
 
 .application-details-cover-letter p,
 .application-details-rejection p {
-  font-size: 0.875rem;
-  color: #4b5563;
-  line-height: 1.6;
+  font-size: 0.925rem;
+  color: var(--text-secondary, #475569);
+  line-height: 1.7;
   white-space: pre-wrap;
 }
 
 .application-details-resume-link {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background: #3b82f6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--color-primary, #4f46e5);
   color: white;
-  border-radius: 6px;
+  border-radius: var(--radius-sm, 8px);
   text-decoration: none;
   font-size: 0.875rem;
-  font-weight: 500;
-  transition: background-color 0.2s;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
 .application-details-resume-link:hover {
-  background: #2563eb;
+  background: var(--color-primary-hover, #4338ca);
+  transform: translateY(-1px);
 }
 
 .application-details-empty-interviews {
   text-align: center;
-  padding: 2rem;
-  color: #6b7280;
+  padding: 2.5rem;
+  color: var(--text-secondary, #475569);
 }
 
 .application-details-interviews-list {
@@ -193,10 +213,10 @@
 }
 
 .application-details-interview-card {
-  background: #f9fafb;
-  border-radius: 8px;
+  background: #f8fafc;
+  border-radius: var(--radius-md, 12px);
   padding: 1.5rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .application-details-interview-header {
@@ -208,15 +228,15 @@
 
 .application-details-interview-title {
   font-size: 1.125rem;
-  font-weight: 600;
-  color: #1f2937;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
   margin: 0 0 0.5rem 0;
 }
 
 .application-details-interview-status {
   display: inline-block;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: capitalize;
@@ -243,13 +263,13 @@
 }
 
 .interview-status-no-show {
-  background: #f3f4f6;
-  color: #4b5563;
+  background: #f1f5f9;
+  color: #475569;
 }
 
 .interview-status-default {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #f1f5f9;
+  color: #475569;
 }
 
 .application-details-interview-actions {
@@ -270,23 +290,24 @@
 }
 
 .application-details-interview-detail strong {
-  color: #374151;
+  color: var(--text-secondary, #475569);
   font-weight: 500;
   min-width: 150px;
 }
 
 .application-details-interview-detail span {
-  color: #6b7280;
-}
-
-.application-details-meeting-link {
-  color: #2563eb;
-  text-decoration: underline;
+  color: var(--text-primary, #0f172a);
   font-weight: 500;
 }
 
+.application-details-meeting-link {
+  color: var(--color-primary, #4f46e5);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 .application-details-meeting-link:hover {
-  color: #1d4ed8;
+  color: var(--color-primary-hover, #4338ca);
 }
 
 .application-details-actions {
@@ -299,19 +320,20 @@
   text-align: center;
   padding: 4rem 2rem;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border, #e2e8f0);
 }
 
 .application-details-error p {
   font-size: 1.125rem;
-  color: #6b7280;
+  color: var(--text-secondary, #475569);
   margin-bottom: 1.5rem;
 }
 
 @media (max-width: 768px) {
   .application-details-container {
-    padding: 1rem;
+    padding: 1.5rem 1rem;
   }
 
   .application-details-title {
@@ -353,5 +375,3 @@
     width: 100%;
   }
 }
-
-
