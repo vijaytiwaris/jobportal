@@ -7,7 +7,15 @@ import { scheduleJobAlertJobs } from '@/jobs/jobAlertJob';
 
 const startServer = async (): Promise<void> => {
   try {
-    // Connect to database
+    // Start HTTP server first so /health and /api/health are immediately reachable for Docker healthchecks
+    const app = await import('./app');
+    const server = app.default.listen(appConfig.port, appConfig.host, () => {
+      logger.info(`Server running on ${appConfig.host}:${appConfig.port}`);
+      logger.info(`Environment: ${appConfig.nodeEnv}`);
+      logger.info(`API Documentation: http://${appConfig.host}:${appConfig.port}/docs`);
+    });
+
+    // Connect to database (with automatic retry)
     await connectDatabase();
     
     // Connect to Redis (optional - continue even if it fails)
@@ -18,14 +26,6 @@ const startServer = async (): Promise<void> => {
       // Schedule background jobs
       scheduleJobAlertJobs();
     }
-    
-    // Start server
-    const app = await import('./app');
-    const server = app.default.listen(appConfig.port, appConfig.host, () => {
-      logger.info(`Server running on ${appConfig.host}:${appConfig.port}`);
-      logger.info(`Environment: ${appConfig.nodeEnv}`);
-      logger.info(`API Documentation: http://${appConfig.host}:${appConfig.port}/docs`);
-    });
 
     // Graceful shutdown
     const gracefulShutdown = (signal: string) => {

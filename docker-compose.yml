@@ -71,10 +71,10 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "curl -f -s http://127.0.0.1:4019/api/health || node -e \"require('http').get('http://127.0.0.1:4019/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
-      interval: 20s
+      interval: 10s
       timeout: 5s
-      retries: 3
-      start_period: 20s
+      retries: 5
+      start_period: 30s
 
   # Redis Cache & Queue
   redis:

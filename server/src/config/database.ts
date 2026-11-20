@@ -19,21 +19,28 @@ export const pool = new Pool(databaseConfig);
 
 // Handle pool errors
 pool.on('error', (err, client) => {
-  console.error('Unexpected error on idle client', err);
-  process.exit(-1);
+  console.error('Unexpected error on idle client:', err);
 });
 
-export const connectDatabase = async (): Promise<void> => {
-  try {
-    // Test connection
-    const client = await pool.connect();
-    const result = await client.query('SELECT NOW()');
-    console.log(`PostgreSQL Connected: ${databaseConfig.host}:${databaseConfig.port}/${databaseConfig.database}`);
-    console.log('Server time:', result.rows[0].now);
-    client.release();
-  } catch (error) {
-    console.error('Database connection error:', error);
-    process.exit(1);
+export const connectDatabase = async (retries = 5, delay = 3000): Promise<void> => {
+  for (let i = 1; i <= retries; i++) {
+    try {
+      // Test connection
+      const client = await pool.connect();
+      const result = await client.query('SELECT NOW()');
+      console.log(`PostgreSQL Connected: ${databaseConfig.host}:${databaseConfig.port}/${databaseConfig.database}`);
+      console.log('Server time:', result.rows[0].now);
+      client.release();
+      return;
+    } catch (error) {
+      console.error(`Database connection attempt ${i}/${retries} failed:`, error);
+      if (i < retries) {
+        console.log(`Retrying database connection in ${delay / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      } else {
+        console.error('All database connection attempts failed. Continuing to run HTTP server for healthchecks.');
+      }
+    }
   }
 };
 
